@@ -4,7 +4,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FitZone | Gimnasio en Caracas</title>
+  <title>FitZone | Gimnasio y Entrenamiento Personal en Caracas</title>
   <meta name="description" content="Gimnasio en Caracas con entrenadores certificados, clases grupales y planes accesibles. Empieza hoy tu transformación.">
   <meta property="og:title" content="FitZone — Demo de OBDesign">
   <meta property="og:description" content="Web profesional en 48h. Haz clic para ver la demo.">
@@ -12,76 +12,209 @@
   <meta property="og:url" content="https://demo-gimnasio.orlandesing.workers.dev">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], display: ['Space Grotesk','sans-serif'], mono: ['JetBrains Mono','monospace'] } } }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <style>
+    body { font-family: 'Inter', sans-serif; }
     .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.1); }
     .wa-float svg { width: 32px; height: 32px; fill: white; }
+    .card-lift { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans">
+<body class="bg-white text-slate-800">
 
   <header class="sticky top-0 bg-slate-950/90 backdrop-blur border-b border-slate-800 z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <span class="font-extrabold text-xl text-lime-400">🏋️ FitZone</span>
-      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20inscribirme"
-         class="bg-lime-400 hover:bg-lime-500 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold transition">Inscribirme</a>
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-lime-400 text-slate-900 flex items-center justify-center text-xl font-extrabold">F</div>
+        <div>
+          <p class="font-display font-extrabold text-lime-400 leading-none">FitZone</p>
+          <p class="text-[10px] text-slate-400 font-mono tracking-widest">FITNESS · CARACAS</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#planes" class="hover:text-lime-400 transition">Planes</a>
+        <a href="#equipo" class="hover:text-lime-400 transition">Entrenadores</a>
+        <a href="#contacto" class="hover:text-lime-400 transition">Contacto</a>
+      </div>
+      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20inscribirme" class="bg-lime-400 hover:bg-lime-500 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold transition shadow-md shadow-lime-500/20">Inscribirme</a>
     </div>
   </header>
 
-  <section class="relative min-h-[80vh] flex items-center justify-center text-center">
-    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&q=80"
-         alt="Entrenamiento" class="absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/80"></div>
+  <!-- HERO FULL-SCREEN OSCURO -->
+  <section class="relative min-h-[85vh] flex items-center justify-center text-center">
+    <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Gimnasio" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/70 to-black/90"></div>
     <div class="relative z-10 px-4 max-w-3xl">
-      <span class="inline-block bg-lime-400/20 text-lime-300 text-xs font-semibold px-3 py-1 rounded-full mb-4">Primera clase gratis</span>
-      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white">Transforma tu cuerpo, <span class="text-lime-400">transforma tu vida</span></h1>
-      <p class="mt-4 text-slate-200 text-lg">Entrenadores certificados, planes personalizados y un ambiente que te impulsa.</p>
+      <div class="inline-flex items-center gap-2 glass text-lime-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+        <span class="w-2 h-2 bg-lime-400 rounded-full"></span>
+        Primera clase gratis
+      </div>
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold leading-tight text-white">
+        Transforma tu cuerpo, <span class="text-lime-400">transforma tu vida</span>
+      </h1>
+      <p class="mt-5 text-slate-200 text-lg max-w-xl mx-auto">
+        Entrenadores certificados, planes personalizados y un ambiente que te impulsa a dar más.
+      </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20la%20clase%20gratis"
-           class="bg-lime-400 hover:bg-lime-500 text-slate-900 px-6 py-3 rounded-xl font-bold shadow-lg transition">Clase gratis por WhatsApp</a>
-        <a href="#planes" class="px-6 py-3 rounded-xl font-semibold border-2 border-white text-white hover:bg-white hover:text-slate-900 transition">Ver planes</a>
+        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20la%20clase%20gratis" class="bg-lime-400 hover:bg-lime-300 text-slate-900 px-7 py-3.5 rounded-xl font-bold shadow-lg shadow-lime-500/30 transition">Clase gratis por WhatsApp</a>
+        <a href="#planes" class="px-7 py-3.5 rounded-xl font-semibold border-2 border-white text-white hover:bg-white hover:text-slate-900 transition">Ver planes</a>
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-2 text-lime-200 text-sm">
+        <span>🏋️ +500 miembros</span>
+        <span>💪 Entrenadores certificados</span>
+        <span>🕒 Abierto 5am - 10pm</span>
       </div>
     </div>
   </section>
 
-  <section id="planes" class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">Planes</h2>
-    <div class="mt-10 grid md:grid-cols-3 gap-6">
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-        <h3 class="font-bold text-lg">Básico</h3>
-        <p class="text-3xl font-extrabold text-lime-400 mt-2">$20<span class="text-sm text-slate-400">/mes</span></p>
-        <ul class="mt-4 text-sm text-slate-300 space-y-1"><li>✓ Acceso al gimnasio</li><li>✓ Horario libre</li></ul>
-        <a href="https://wa.me/584123211098?text=Quiero%20el%20plan%20Básico" class="mt-6 block text-center bg-slate-800 hover:bg-slate-700 py-2 rounded-lg font-semibold">Elegir</a>
+  <!-- BENEFICIOS -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="bg-slate-50 p-6 rounded-2xl text-center card-lift" data-aos="fade-up">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-lime-400 flex items-center justify-center text-3xl">🏋️</div>
+        <h3 class="font-display font-bold mt-3">Equipos modernos</h3>
+        <p class="text-xs text-slate-600 mt-1">Máquinas de última generación</p>
       </div>
-      <div class="bg-slate-900 border-2 border-lime-400 p-6 rounded-2xl relative">
-        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-lime-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">Más popular</span>
-        <h3 class="font-bold text-lg">Full</h3>
-        <p class="text-3xl font-extrabold text-lime-400 mt-2">$35<span class="text-sm text-slate-400">/mes</span></p>
-        <ul class="mt-4 text-sm text-slate-300 space-y-1"><li>✓ Todo lo del Básico</li><li>✓ Clases grupales</li><li>✓ Plan nutricional</li></ul>
-        <a href="https://wa.me/584123211098?text=Quiero%20el%20plan%20Full" class="mt-6 block text-center bg-lime-400 hover:bg-lime-500 text-slate-900 py-2 rounded-lg font-bold">Elegir</a>
+      <div class="bg-slate-50 p-6 rounded-2xl text-center card-lift" data-aos="fade-up" data-aos-delay="50">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-lime-400 flex items-center justify-center text-3xl">💪</div>
+        <h3 class="font-display font-bold mt-3">Entrenadores expertos</h3>
+        <p class="text-xs text-slate-600 mt-1">Certificados internacionalmente</p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-        <h3 class="font-bold text-lg">Premium</h3>
-        <p class="text-3xl font-extrabold text-lime-400 mt-2">$55<span class="text-sm text-slate-400">/mes</span></p>
-        <ul class="mt-4 text-sm text-slate-300 space-y-1"><li>✓ Todo lo del Full</li><li>✓ Entrenador personal</li><li>✓ 2 sesiones de fisioterapia</li></ul>
-        <a href="https://wa.me/584123211098?text=Quiero%20el%20plan%20Premium" class="mt-6 block text-center bg-slate-800 hover:bg-slate-700 py-2 rounded-lg font-semibold">Elegir</a>
+      <div class="bg-slate-50 p-6 rounded-2xl text-center card-lift" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-lime-400 flex items-center justify-center text-3xl">🥗</div>
+        <h3 class="font-display font-bold mt-3">Plan nutricional</h3>
+        <p class="text-xs text-slate-600 mt-1">Incluido en planes Full y Premium</p>
+      </div>
+      <div class="bg-slate-50 p-6 rounded-2xl text-center card-lift" data-aos="fade-up" data-aos-delay="150">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-lime-400 flex items-center justify-center text-3xl">⏰</div>
+        <h3 class="font-display font-bold mt-3">Horario extendido</h3>
+        <p class="text-xs text-slate-600 mt-1">5am a 10pm todos los días</p>
       </div>
     </div>
   </section>
 
-  <section class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">Empieza hoy tu transformación</h2>
-    <p class="text-center text-slate-400 mt-2">Déjanos tus datos y te contactamos por WhatsApp</p>
-    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-slate-900 p-6 rounded-2xl border border-slate-800">
+  <!-- PLANES -->
+  <section id="planes" class="bg-slate-950 text-white py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center" data-aos="fade-up">
+        <span class="text-lime-400 font-mono text-xs tracking-widest">// PLANES</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Elige tu plan</h2>
+        <p class="text-slate-400 mt-2">Sin contratos, sin letra pequeña</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl" data-aos="fade-up">
+          <h3 class="font-display font-bold text-lg">Básico</h3>
+          <p class="text-4xl font-extrabold text-lime-400 mt-3">$20<span class="text-sm text-slate-400">/mes</span></p>
+          <ul class="mt-6 text-sm text-slate-300 space-y-2">
+            <li>✓ Acceso al gimnasio</li>
+            <li>✓ Horario libre</li>
+            <li>✓ Vestidores y duchas</li>
+          </ul>
+          <a href="https://wa.me/584123211098?text=Quiero%20el%20plan%20Básico" class="mt-8 block text-center bg-slate-800 hover:bg-slate-700 py-3 rounded-xl font-semibold transition">Elegir Básico</a>
+        </div>
+        <div class="bg-slate-900 border-2 border-lime-400 p-6 rounded-2xl relative" data-aos="fade-up" data-aos-delay="50">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-lime-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">MÁS POPULAR</span>
+          <h3 class="font-display font-bold text-lg">Full</h3>
+          <p class="text-4xl font-extrabold text-lime-400 mt-3">$35<span class="text-sm text-slate-400">/mes</span></p>
+          <ul class="mt-6 text-sm text-slate-300 space-y-2">
+            <li>✓ Todo lo del Básico</li>
+            <li>✓ Clases grupales</li>
+            <li>✓ Plan nutricional</li>
+            <li>✓ Evaluación física mensual</li>
+          </ul>
+          <a href="https://wa.me/584123211098?text=Quiero%20el%20plan%20Full" class="mt-8 block text-center bg-lime-400 hover:bg-lime-300 text-slate-900 py-3 rounded-xl font-bold transition">Elegir Full</a>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="font-display font-bold text-lg">Premium</h3>
+          <p class="text-4xl font-extrabold text-lime-400 mt-3">$55<span class="text-sm text-slate-400">/mes</span></p>
+          <ul class="mt-6 text-sm text-slate-300 space-y-2">
+            <li>✓ Todo lo del Full</li>
+            <li>✓ Entrenador personal</li>
+            <li>✓ 2 sesiones de fisioterapia</li>
+            <li>✓ Acceso a todas las sedes</li>
+          </ul>
+          <a href="https://wa.me/584123211098?text=Quiero%20el%20plan%20Premium" class="mt-8 block text-center bg-slate-800 hover:bg-slate-700 py-3 rounded-xl font-semibold transition">Elegir Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="max-w-6xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-lime-600 font-mono text-xs tracking-widest">// NUESTRO EQUIPO</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Entrenadores que te impulsan</h2>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 card-lift" data-aos="fade-up">
+        <img src="https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Entrenador 1" class="w-full h-56 object-cover">
+        <div class="p-5">
+          <h3 class="font-display font-bold">Carlos M.</h3>
+          <p class="text-sm text-lime-600">Entrenador funcional</p>
+          <p class="text-xs text-slate-500 mt-2">Especialista en HIIT y fuerza. 8 años de experiencia.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="50">
+        <img src="https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Entrenadora 2" class="w-full h-56 object-cover">
+        <div class="p-5">
+          <h3 class="font-display font-bold">Andrea L.</h3>
+          <p class="text-sm text-lime-600">Nutricionista y coach</p>
+          <p class="text-xs text-slate-500 mt-2">Planes alimenticios personalizados y seguimiento.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 card-lift" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.pexels.com/photos/3768916/pexels-photo-3768916.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Entrenador 3" class="w-full h-56 object-cover">
+        <div class="p-5">
+          <h3 class="font-display font-bold">Diego P.</h3>
+          <p class="text-sm text-lime-600">Powerlifting</p>
+          <p class="text-xs text-slate-500 mt-2">Entrenador certificado en levantamiento olímpico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIO -->
+  <section class="bg-lime-950 text-white py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+      <p class="text-5xl">"</p>
+      <p class="text-xl md:text-2xl font-display font-medium mt-2">
+        En 3 meses perdí 12 kilos y gané confianza. Los entrenadores son brutales y el ambiente es súper motivador. 100% recomendado.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-lime-400 text-slate-900 flex items-center justify-center font-bold">J</div>
+        <div class="text-left">
+          <p class="font-bold text-sm">Javier T.</p>
+          <p class="text-lime-300 text-xs">Miembro desde 2024</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section id="contacto" class="max-w-3xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-lime-600 font-mono text-xs tracking-widest">// EMPIEZA HOY</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Tu primera clase es gratis</h2>
+      <p class="text-slate-600 mt-2">Déjanos tus datos y te contactamos por WhatsApp</p>
+    </div>
+    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-slate-900 p-6 rounded-2xl border border-slate-800" data-aos="fade-up">
       <input type="hidden" name="_subject" value="Lead desde DEMO Gimnasio">
-      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400">
-      <input type="tel" name="telefono" placeholder="Tu WhatsApp" required class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400">
-      <select name="plan" class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white">
+      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-400">
+      <input type="tel" name="telefono" placeholder="Tu WhatsApp" required class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-400">
+      <select name="plan" class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-lime-400">
         <option>Básico</option><option>Full</option><option>Premium</option><option>Aún no sé, necesito asesoría</option>
       </select>
-      <textarea name="mensaje" rows="3" placeholder="¿Cuál es tu objetivo?" class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400"></textarea>
+      <textarea name="mensaje" rows="3" placeholder="¿Cuál es tu objetivo?" class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lime-400"></textarea>
       <button type="submit" class="bg-lime-400 hover:bg-lime-500 text-slate-900 px-6 py-3 rounded-xl font-bold transition">Quiero mi clase gratis</button>
     </form>
   </section>
@@ -91,12 +224,14 @@
       <svg width="65" height="22" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg"><text x="0" y="40" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="30" fill="#84cc16">&lt;OB/&gt;</text></svg>
       <span>Design · Demo creada por <strong>OBDesign</strong></span>
     </p>
-    <p class="mt-1">¿Quieres una web así? <a href="https://wa.me/584123211098" class="text-lime-400 underline">Escríbeme</a></p>
+    <p class="mt-1">¿Quieres una web así para tu gimnasio? <a href="https://wa.me/584123211098" class="text-lime-400 underline">Escríbeme</a></p>
   </footer>
 
   <a href="https://wa.me/584123211098?text=Hola%20OBDesign,%20quiero%20una%20web%20como%20esta" target="_blank" class="wa-float" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.348-.495.116-.198.058-.372-.03-.521-.086-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80 });</script>
 </body>
 </html>
